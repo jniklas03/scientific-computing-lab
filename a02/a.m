@@ -1,5 +1,5 @@
-function dx = dahlquist(lambda, t)
-    dx = exp(lambda * t);
+function x = dahlquist(lambda, t)
+    x = exp(lambda * t);
 end
 
 xs = [0,1,2,3,4,5];
