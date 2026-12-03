@@ -1,6 +1,6 @@
 addpath('a');
 
-xs = 0:5;
-ys = dahlquist(-1, xs);
+ts = 0:5;
+xs = dahlquist(-1, ts);
 
-plot(xs, ys)
+plot(ts, xs)
