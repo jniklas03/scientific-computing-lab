@@ -6,7 +6,7 @@ xs = (0:5);
 ys = zeros(length(xs));
 
 for i=1:length(xs)
-    ys(i) = dahlquist(1, xs(i));
+    ys(i) = dahlquist(-1, xs(i));
 end
 
 plot(xs, ys)
