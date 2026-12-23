@@ -14,7 +14,7 @@ exact = @(t) y0 * exp(lambda * t);
 hold on;
 for dt = dts
     t = 0:dt:t_end;
-    y = explicit_euler(y0, dt, t_end, f);
+    y = expl_euler(y0, dt, t_end, f);
     plot(t, y, 'DisplayName', sprintf('Euler, dt = %g', dt));
 end
 

@@ -1,4 +1,4 @@
-function y = explicit_euler(y0, dt, t_end, f)
+function y = expl_euler(y0, dt, t_end, f)
     % init t,y arrays
     t = 0:dt:t_end;
     y = zeros(1, length(t));
