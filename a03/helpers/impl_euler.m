@@ -15,7 +15,7 @@ function y = impl_euler(y0,dt,t_end, f, df)
         dg = @(x) 1 - dt * df(x);
 
         % TODO: Check if solvable
-        % assert(dg(z)~=0)
+        % assert(dg(z)>tol)
 
         roots = newton(z, g, dg);
         y(n+1) = roots(end);

@@ -9,49 +9,48 @@ lambda = -7;
 % dahlquist equations
 f = @(y) lambda * y;
 df = @(y) lambda;
-
 f_exact = @(t) y0 * exp(lambda * t);
 
 % explicit solutions
 expl_errors = zeros(size(dts));
+expl_stability = strings(size(dts));
 
 for idx = 1:length(dts)
     t = 0:dts(idx):t_end;
     y = expl_euler(y0, dts(idx), t_end, f);
     y_exact = f_exact(t);
     expl_errors(idx) = approx_error(dts(idx), t_end, y, y_exact);
+    expl_stability(idx) = check_stability(y);
 end
 
 expl_factors = NaN(size(dts));
 expl_factors(2:end) = expl_errors(1:end-1) ./ expl_errors(2:end);
 
-% explicit solutions
+% implicit solutions
 impl_errors = zeros(size(dts));
+impl_stability = strings(size(dts));
 
 for idx = 1:length(dts)
     t = 0:dts(idx):t_end;
     y = impl_euler(y0, dts(idx), t_end, f, df);
     y_exact = f_exact(t);
     impl_errors(idx) = approx_error(dts(idx), t_end, y, y_exact);
+    impl_stability(idx) = check_stability(y);
 end
 
 impl_factors = NaN(size(dts));
 impl_factors(2:end) = impl_errors(1:end-1) ./ impl_errors(2:end);
 
-% display table with error & error reduction factors
-errors = table( ...
-                dts(:), ...
-                expl_errors(:), ...
-                expl_factors(:), ...
-                impl_errors(:), ...
-                impl_factors(:), ...
-                'VariableNames', ...
-                {'dt', ...
-                'expl. Euler error', ...
-                'expl. Euler error reduction', ...
-                'impl. Euler error', ...
-                'impl. Euler error reduction'} ...
-);
+% display table with error, error reduction factors and stability
+n = numel(dts);
 
+results = table( ...
+    [repmat("Explicit Euler", n, 1); repmat("Implicit Euler", n, 1)], ...
+    [dts(:); dts(:)], ...
+    [expl_errors(:); impl_errors(:)], ...
+    [expl_factors(:); impl_factors(:)], ...
+    [expl_stability(:); impl_stability(:)], ...
+    'VariableNames', {'Method', 'dt', 'Error', 'Error Reduction Factor', 'Stability'});
 
-disp(errors)
+disp(results)
+
