@@ -3,7 +3,7 @@ function y = expl_euler(y0, dt, t_end, f)
     t = 0:dt:t_end;
     y = zeros(1, length(t));
     
-    % first step / initial value
+    % initial value
     y(1) = y0;
     
     % iterate over all time steps besides the first
