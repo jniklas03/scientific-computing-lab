@@ -12,6 +12,7 @@ df = @(y) lambda;
 exact = @(t) y0 * exp(lambda * t);
 
 % numerical solutions
+figure
 hold on;
 for dt = dts
     t = 0:dt:t_end;
