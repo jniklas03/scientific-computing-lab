@@ -24,7 +24,10 @@ function y = newton_vec(x_0, G, dG)
         end
 
         % check if solution exists / singular matrix
-        % TODO
+        if rcond(J) < EPS
+            error('newton_vec:JacobianSingular', ...
+                'Jacobian numerically singular at guess z = %g.', z);
+        end
 
         % solve linear system Jc = r to obtain correction term
         c = J\r;
