@@ -24,7 +24,7 @@ function y = newton_vec(x_0, G, dG)
         end
 
         % check if solution exists / singular matrix
-        if rcond(J) < EPS
+        if rcond(J) < eps
             error('newton_vec:JacobianSingular', ...
                 'Jacobian numerically singular at guess z = %s.', mat2str(z));
         end
@@ -39,7 +39,7 @@ function y = newton_vec(x_0, G, dG)
     % report non-convergence
     % here any(), as one entry >= EPS suffices
     r = G(y(:, end));
-    if any(abs(r) >= eps)
+    if any(abs(r) >= EPS)
         error('newton_vec:NoConvergence', ...
             'Newton did not converge after %d steps.', MAX_ITER);
     end
