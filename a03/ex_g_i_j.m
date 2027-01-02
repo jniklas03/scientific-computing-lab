@@ -84,4 +84,4 @@ for dt = dts
     grid on
 end
 
-% both dts converge for this initial guess
+% dt = 0.1 converges, dt = 1.0 does not
