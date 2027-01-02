@@ -39,7 +39,7 @@ function y = newton_vec(x_0, G, dG)
     % report non-convergence
     % here any(), as one entry >= EPS suffices
     r = G(y(:, end));
-    if any(abs(r) >= EPS)
+    if any(abs(r) >= eps)
         error('newton_vec:NoConvergence', ...
             'Newton did not converge after %d steps.', MAX_ITER);
     end
