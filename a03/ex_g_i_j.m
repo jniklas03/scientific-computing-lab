@@ -84,4 +84,5 @@ for dt = dts
     grid on
 end
 
-% dt = 0.1 converges, dt = 1.0 does not
+% for z = y(n) dt = 0.1 converges, dt = 1.0 does not
+% for z = y(n) + dt * f(y(n)), both dts converge
