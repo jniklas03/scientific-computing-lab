@@ -7,7 +7,6 @@ function y = impl_euler(y0, dt, t_end, f, df)
     y(1) = y0;
 
     for n=1:length(t)-1
-        % "explicit euler" initial guess
         z = y(n);
 
         % reformulate functions for newton to solve for roots
